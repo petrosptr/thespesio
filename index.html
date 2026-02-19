@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Thespesio Studio</title>
+  <meta name="description" content="Thespesio is a small studio where ideas become iOS apps, web products, and experiments. We design, build, and ship digital products end to end." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Thespesio Studio" />
+  <meta property="og:description" content="A studio where ideas become iOS apps, web products, and experiments." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="https://thespesio.com/wp-content/uploads/2025/09/favicon-150x150.jpg" sizes="32x32" />
+
+  <style>
+    :root{
+      --ink: rgb(10 11 15);
+      --bg: #ffffff;
+      --muted: rgba(10, 11, 15, .70);
+      --muted2: rgba(10, 11, 15, .56);
+
+      --night: #071023;
+      --night2: #0a1632;
+
+      --accent: #ff5500; /* orange mark */
+      --glass: rgba(255,255,255,.10);
+
+      --radius: 18px;
+      --radius2: 14px;
+      --max: 1120px;
+      --header-h: 70px;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.14);
+      --shadow2: 0 10px 26px rgba(0,0,0,.10);
+
+      --font: "Mulish", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+      overflow-x:hidden;
+    }
+
+    /* Subtle page background */
+    .page-bg{
+      background:
+        radial-gradient(900px 520px at 8% 0%, rgb(255 85 0 / 10%), transparent 55%),
+        radial-gradient(700px 420px at 92% 8%, rgba(67, 211, 255, .12), transparent 55%),
+        radial-gradient(650px 420px at 30% 70%, rgb(180 108 255 / 10%), transparent 58%),
+        linear-gradient(#fff, #fff);
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+    .container{
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+    }
+    section[id]{ scroll-margin-top: calc(var(--header-h) + 18px); }
+
+    /* Header */
+    header{
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 999;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    header.scrolled{
+      background: rgba(10, 18, 42, .64);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+    }
+    .nav{
+      height: var(--header-h);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      white-space: nowrap;
+      text-decoration:none;
+    }
+    .brand:hover{ text-decoration:none; }
+    .brand .mark{
+      width: 12px; height: 12px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255,255,255,.10);
+      flex: 0 0 auto;
+    }
+    .brand .name{
+      font-weight: 900;
+      letter-spacing: .2px;
+      font-size: 16px;
+      color: rgba(255,255,255,.94);
+    }
+
+    nav ul{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      align-items:center;
+      gap: 6px;
+    }
+    nav a{
+      font-size: 14px;
+      font-weight: 900;
+      color: rgba(255,255,255,.86);
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration:none;
+      transition: background .12s ease;
+    }
+    nav a:hover{ background: rgba(255,255,255,.10); text-decoration:none; }
+    nav a[aria-current="page"]{ background: rgba(255,255,255,.12); }
+
+    .burger{
+      display:none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      cursor:pointer;
+      align-items:center;
+      justify-content:center;
+    }
+    .burger span{
+      display:block;
+      width: 18px;
+      height: 2px;
+      background: rgba(255,255,255,.92);
+      position: relative;
+    }
+    .burger span:before,
+    .burger span:after{
+      content:"";
+      position:absolute;
+      left:0;
+      width:18px;
+      height:2px;
+      background: rgba(255,255,255,.92);
+    }
+    .burger span:before{ top:-6px; }
+    .burger span:after{ top:6px; }
+
+    .mobile-panel{
+      display:none;
+      border-top: 1px solid rgba(255,255,255,.10);
+      background: rgba(10, 18, 42, .82);
+      backdrop-filter: blur(14px);
+    }
+    .mobile-panel .inner{
+      padding: 12px 0 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+    }
+    .mobile-panel a{
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-weight: 900;
+      color: rgba(255,255,255,.92);
+      text-decoration:none;
+    }
+    .mobile-panel a:hover{ background: rgba(255,255,255,.10); }
+
+    /* Hero */
+    .hero{
+      min-height: 100svh;
+      min-height: 100vh;
+      display:flex;
+      align-items:center;
+      position: relative;
+      padding: calc(var(--header-h) + 66px) 0 74px;
+      color: #fff;
+      background: var(--night);
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image: url("purple-glass.jpg");
+      background-size: cover;
+      background-position: 50% 62%;
+      filter: saturate(1.05) contrast(1.02);
+      transform: scale(1.02);
+      z-index: 0;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(60% 55% at 50% 38%, rgba(7,16,35,.10) 0%, rgba(7,16,35,.34) 58%, rgba(7,16,35,.82) 100%),
+        linear-gradient(to bottom, rgba(7,16,35,.70) 0%, rgba(7,16,35,.36) 30%, rgba(7,16,35,.84) 100%);
+      z-index: 0;
+    }
+        .hero .content{
+      position:relative;
+      z-index:1;
+      text-align:center;
+      width: min(980px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+    /* Soft "spotlight" behind hero text (not a box) */
+    .hero .content::before{
+      content:"";
+      position:absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      width: min(980px, 92vw);
+      height: clamp(260px, 42vw, 520px);
+      background:
+        radial-gradient(closest-side, rgba(7,16,35,.58), rgba(7,16,35,.22) 55%, rgba(7,16,35,0) 100%);
+      filter: blur(10px);
+      opacity: .95;
+      z-index:-1;
+      pointer-events:none;
+    }
+.hero-title{
+      margin: 0;
+    }
+    .hero-title .studio{
+      font-weight: 800;
+      opacity: .92;
+    }
+    @media (max-width: 520px){
+.hero-title .studio{ display:block; margin-top: 6px; }
+    }
+    h1{
+      font-weight: 900;
+      margin: 10px 0 10px;
+      font-size: clamp(44px, 6vw, 78px);
+      line-height: 1.02;
+      color: rgba(255,255,255,.98);
+      text-shadow: 0 10px 30px rgba(0,0,0,.35);
+      letter-spacing: .2px;
+    }
+    .subline{
+      font-size: clamp(16px, 1.8vw, 20px);
+      color: rgba(255,255,255,.90);
+      margin: 0 auto 16px;
+      max-width: 60ch;
+    }
+    .lead{
+      max-width: 860px;
+      margin: 0 auto 22px;
+      font-size: clamp(16px, 1.7vw, 20px);
+      color: rgba(255,255,255,.86);
+      line-height: 1.6;
+    }
+
+    .kicker{ display:none; }
+
+    .hero-actions{
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      flex-wrap: wrap;
+      margin: 34px 0 10px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 900;
+      border: 1px solid transparent;
+      text-decoration:none;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+      white-space: nowrap;
+    }
+    .btn:hover{ transform: translateY(-1px); text-decoration:none; }
+    .btn.primary{
+      color: rgba(255,255,255,.95);
+      background: linear-gradient(135deg, rgb(255 255 255 / 18%) 0%, rgb(67 211 255 / 16%) 100%);
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 18px 55px rgba(0,0,0,.24);
+      backdrop-filter: blur(10px);
+    }
+    .btn.primary:hover{
+      background: linear-gradient(135deg, rgb(255 255 255 / 22%) 0%, rgb(255 85 0 / 16%) 100%);
+    }
+    .btn.secondary{
+      color: rgba(255,255,255,.92);
+      background: rgba(255,255,255,.10);
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 14px 40px rgba(0,0,0,.22);
+      backdrop-filter: blur(10px);
+    }
+    .btn.secondary:hover{ background: rgba(255,255,255,.14); }
+
+    .meta{
+      margin-top: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,.78);
+      font-weight: 700;
+    }
+    .scroll{ margin-top: 22px; display:flex; justify-content:center; }
+    .scroll a{
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.20);
+      background: rgba(255,255,255,.08);
+      display:grid;
+      place-items:center;
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+      text-decoration:none;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Sections */
+    section{ padding: 86px 0; }
+    .section-head{ text-align:center; margin-bottom: 34px; }
+    .section-title{
+      font-weight: 900;
+      letter-spacing: .2px;
+      font-size: 14px;
+      text-transform: uppercase;
+      color: rgba(10,11,15,.60);
+      margin: 0 0 10px;
+    }
+    .section-h2{
+      font-weight: 900;
+      font-size: clamp(26px, 3vw, 40px);
+      margin: 0 0 10px;
+      letter-spacing: .1px;
+    }
+    .section-lead{
+      max-width: 860px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .panel{
+      border-radius: 22px;
+      padding: clamp(28px, 4vw, 52px);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.92);
+    }
+    .panel.tight{ padding: clamp(22px, 3vw, 42px); }
+
+    .accent-line{
+      width: 86px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(67,211,255,.22), rgba(255,85,0,.85), rgba(180,108,255,.22));
+      margin: 0 auto 18px;
+      opacity: .95;
+    }
+
+    .grid{ display:grid; gap: 16px; }
+    .grid.cols-3{ grid-template-columns: repeat(3, 1fr); }
+    .grid.cols-2{ grid-template-columns: repeat(2, 1fr); }
+
+    .card{
+      background: rgba(18, 65, 79, 0.06);
+      border: 1px solid rgba(0,0,0,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+      padding: 18px;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+    .card:hover{
+      transform: translateY(-1px);
+      background: rgba(18, 65, 79, 0.075);
+      box-shadow: 0 14px 34px rgba(0,0,0,.12);
+    }
+    .card h3{
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: .1px;
+    }
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .quote{
+      margin-top: 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(0,0,0,.08);
+      padding: 18px;
+    }
+    .quote p{ margin:0; color: rgba(10,11,15,.76); line-height: 1.7; }
+    .quote strong{ color: rgba(10,11,15,.92); }
+
+    /* Projects list */
+    .projects{ display:grid; gap: 14px; margin-top: 14px; }
+    .project{
+      display:flex;
+      gap: 14px;
+      align-items:flex-start;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.84);
+      border: 1px solid rgba(0,0,0,.09);
+      box-shadow: 0 12px 26px rgba(0,0,0,.08);
+    }
+    .badge{
+      flex: 0 0 auto;
+      width: 42px; height: 42px;
+      border-radius: 14px;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(255,255,255,.86)),
+        linear-gradient(135deg, rgba(180,108,255,.22), rgba(255,85,0,.18), rgba(67,211,255,.18));
+      border: 1px solid rgba(0,0,0,.10);
+    }
+    .project .name{
+      font-weight: 900;
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+    .project .desc{ margin:0; color: var(--muted); line-height: 1.6; }
+
+    .pill-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 14px; }
+    .pill{
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,.12);
+      background: rgba(255,255,255,.94);
+      font-weight: 900;
+      font-size: 13px;
+      box-shadow: 0 10px 22px rgba(0,0,0,.07);
+    }
+
+    /* Contact */
+    .contact-box{
+      border-radius: 22px;
+      background:
+        radial-gradient(900px 500px at 10% 0%, rgb(255 85 0 / 26%), transparent 55%),
+        radial-gradient(900px 520px at 100% 20%, rgba(67, 211, 255, .16), transparent 55%),
+        radial-gradient(900px 520px at 50% 120%, rgb(180 108 255 / 14%), transparent 55%),
+        rgba(10, 18, 42, .92);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 24px 80px rgba(0,0,0,.22);
+      padding: clamp(26px, 4vw, 54px);
+      text-align:center;
+      color: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+    }
+    .contact-box h2{ margin: 0 0 8px; font-size: clamp(28px, 3vw, 40px); font-weight: 900; }
+    .contact-box p{ margin: 0 auto; max-width: 66ch; color: rgba(255,255,255,.84); line-height: 1.7; font-size: 16px; }
+    .contact-box .small{ margin-top: 12px; font-size: 13px; color: rgba(255,255,255,.72); font-weight: 700; }
+    .contact-box .btn{ margin-top: 22px; }
+
+    footer{
+      border-top: 1px solid rgba(0,0,0,.08);
+      padding: 18px 0 calc(18px + env(safe-area-inset-bottom));
+      color: rgba(0,0,0,.62);
+      font-size: 12px;
+    }
+    .footer-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Motion preferences */
+    @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior: auto; }
+      .btn, .card{ transition: none !important; }
+      .btn:hover, .card:hover{ transform: none !important; }
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .grid.cols-3{ grid-template-columns: 1fr; }
+      .grid.cols-2{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px){
+      nav ul{ display:none; }
+      .burger{ display:flex; }
+      section{ padding: 74px 0; }
+      .container{ width: min(var(--max), calc(100% - 34px)); }
+      .hero{ padding: calc(var(--header-h) + 54px) 0 64px; }
+    }
+  </style>
+</head>
+
+<body class="page-bg">
+  <!-- HEADER -->
+  <header id="site-header">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Go to top" id="top">
+          <span class="mark" aria-hidden="true"></span>
+          <span class="name">Thespesio</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#principles">Principles</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="/blog">Blog</a></li>
+          </ul>
+        </nav>
+
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="mobile-panel" id="mobile-panel" aria-hidden="true">
+        <div class="inner">
+          <a href="#about">About</a>
+          <a href="#principles">Principles</a>
+          <a href="#projects">Projects</a>
+          <a href="#team">Team</a>
+          <a href="#contact">Contact</a>
+          <a href="/blog">Blog</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <div class="container">
+      <div class="content">
+<h1 class="hero-title"><span class="name">Thespesio</span> <span class="studio">Studio</span></h1>
+        <p class="subline">A studio where ideas become iOS apps, web products, and experiments.</p>
+
+        <p class="lead">We design, build, and ship digital products end to end.</p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">See projects</a>
+          <a class="btn secondary" href="#contact">Contact us</a>
+        </div>
+
+        <div class="meta">Keep it clear. Keep it simple. Make it feel good to use.</div>
+
+        </div>
+
+        <div class="scroll">
+          <a href="#about" aria-label="Scroll to About">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="rgba(255,255,255,.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-label="About">
+    <div class="container">
+      <div class="accent-line" aria-hidden="true"></div>
+      <div class="section-head">
+        <div class="section-title">About</div>
+        <h2 class="section-h2">A small studio and lab for making digital products.</h2>
+        <p class="section-lead">
+          We practice the full craft, from idea to release — a place to explore, try new approaches, and learn by shipping.
+        </p>
+      </div>
+
+      <div class="panel">
+        <p style="margin:0; color: var(--muted); font-size: 17px; line-height: 1.75;">
+          Some projects are practical. Some are playful. Some begin as experiments. What they share is a common goal:
+          <strong style="color: rgba(10,11,15,.92);">keep it clear, keep it simple, and make it feel good to use.</strong>
+        </p>
+
+        <div class="quote" role="note" aria-label="Software as communication">
+          <p><strong>We see software as a form of communication.</strong></p>
+          <p style="margin-top: 10px;">
+            Tools carry ideas. They transfer knowledge and experience from the people who build them to the people who use them.
+            Through structure, language, and design choices, a product quietly guides how it is understood and used.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section id="principles" aria-label="Principles">
+    <div class="container">
+      <div class="accent-line" aria-hidden="true"></div>
+      <div class="section-head">
+        <div class="section-title">Principles</div>
+        <h2 class="section-h2">Principles we try to follow.</h2>
+        <p class="section-lead">A few rules that keep the work honest, practical, and shippable.</p>
+      </div>
+
+      <div class="grid cols-3" aria-label="Principles list">
+        <div class="card">
+          <h3>Ship small, ship often</h3>
+          <p>We prefer small releases that teach us something over big launches that arrive late.</p>
+        </div>
+        <div class="card">
+          <h3>Clarity first</h3>
+          <p>We turn messy ideas into clear decisions. Good structure beats cleverness.</p>
+        </div>
+        <div class="card">
+          <h3>Simplicity with intent</h3>
+          <p>We reduce scope to raise quality. We keep what matters and remove what distracts.</p>
+        </div>
+        <div class="card">
+          <h3>Craft matters</h3>
+          <p>Typography, spacing, microcopy, and polish are part of the product, not decoration.</p>
+        </div>
+        <div class="card">
+          <h3>Practical engineering</h3>
+          <p>We choose architecture that fits the problem. No over engineering. On mobile, we work with native mechanisms.</p>
+        </div>
+        <div class="card">
+          <h3>Honest learning</h3>
+          <p>We stay clear about what we know, what we do not know, and what we are testing.</p>
+        </div>
+        <div class="card">
+          <h3>Real feedback wins</h3>
+          <p>Real users and real usage matter most. Everything else is theory.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" aria-label="Projects">
+    <div class="container">
+      <div class="accent-line" aria-hidden="true"></div>
+      <div class="section-head">
+        <div class="section-title">Projects</div>
+        <h2 class="section-h2">Things we build.</h2>
+        <p class="section-lead">
+          We build iOS apps, web apps, mini SaaS products, and internal tools. Some start as small MVP experiments, some remain private, and some are still evolving.
+        </p>
+      </div>
+
+      <div class="panel tight">
+        <div class="projects" aria-label="Project list">
+          <div class="project">
+            <div class="badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 4h16v16H4z" stroke="rgba(10,11,15,.65)" stroke-width="1.6"/>
+                <path d="M7 7h10v10H7z" stroke="rgba(10,11,15,.65)" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div>
+              <p class="name">HTML Sprout</p>
+              <p class="desc">A lightweight HTML playground with a clean, mobile friendly interface. It enables anyone to create small single-file HTML apps with the help of AI chatbots and instantly preview them on mobile. Apps on the go, anywhere.</p>
+            </div>
+          </div>
+
+          <div class="project">
+            <div class="badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2v20" stroke="rgba(10,11,15,.65)" stroke-width="1.6"/>
+                <path d="M6.5 7.5h11" stroke="rgba(10,11,15,.65)" stroke-width="1.6"/>
+                <path d="M7.8 15.2c1.8 1.8 6.6 1.8 8.4 0" stroke="rgba(10,11,15,.65)" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <p class="name">Money Burn</p>
+              <p class="desc">A simple way to audit spending and better understand where money really goes. It reframes expenses as subscriptions and normalizes costs across the same timeframes for clearer comparison.</p>
+            </div>
+          </div>
+
+          <div class="project">
+            <div class="badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M7 4h10v16H7z" stroke="rgba(10,11,15,.65)" stroke-width="1.6"/>
+                <path d="M9 8h6" stroke="rgba(10,11,15,.65)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M9 12h6" stroke="rgba(10,11,15,.65)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M9 16h4" stroke="rgba(10,11,15,.65)" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <p class="name">Monkey Days</p>
+              <p class="desc">A different take on daily lists. Instead of endless to-dos that create pressure, it focuses on one day at a time, combining tasks, notes, progress, and small achievements in a calm iOS experience inspired by classic diaries.</p>
+            </div>
+          </div>
+
+          <div class="project">
+            <div class="badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M6 6h12v12H6z" stroke="rgba(10,11,15,.65)" stroke-width="1.6"/>
+                <path d="M8 10h8" stroke="rgba(10,11,15,.65)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M8 14h6" stroke="rgba(10,11,15,.65)" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <p class="name">ΑΒΓ Αλφάβητο</p>
+              <p class="desc">A Greek alphabet learning experience designed with kids in mind.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 22px;">
+          <p style="margin:0; font-weight: 900; color: rgba(10,11,15,.82);">Currently private or in progress</p>
+          <div class="pill-row" aria-label="Private projects">
+            <span class="pill">Travel App 🔒</span>
+            <span class="pill">Trading Notes App 🔒</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" aria-label="Team">
+    <div class="container">
+      <div class="accent-line" aria-hidden="true"></div>
+      <div class="section-head">
+        <div class="section-title">Team</div>
+        <h2 class="section-h2">Two people, full craft.</h2>
+        <p class="section-lead">
+          Formally, we are two. For some projects, trusted collaborators may join as guests when it makes sense.
+        </p>
+      </div>
+
+      <div class="grid cols-2" aria-label="Team members">
+        <div class="card">
+          <h3>Elena Tserioti</h3>
+          <p>
+            Works in the marketing agency space supporting the brokerage and fintech industry. Experience in development, team leadership, project management, and UI and UX.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Petros Kkallis Petrou</h3>
+          <p>
+            Product Manager in fintech, with experience across brokerage, CFDs and real assets, crypto, payments, and spending cards. Background in Computer Engineering.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-label="Contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2>Contact us</h2>
+        <p>
+          We appreciate thoughtful feedback and good conversations. If you want to share an idea, ask a question, or simply say hello, we would love to hear from you.
+          We reply to every message.
+        </p>
+
+        <a class="btn primary" href="mailto:hello@thespesio.com?subject=Hello%20Thespesio&body=Hi%20Thespesio%2C%0A%0AHere%E2%80%99s%20what%20I%E2%80%99d%20like%20to%20talk%20about%3A%20%0A%0A">Get in touch</a>
+        <div class="small">Email: hello@thespesio.com</div>
+      </div>
+    </div>
+  </section>
+
+  <footer aria-label="Footer">
+    <div class="container">
+      <div class="footer-row">
+        <div>Thespesio — iOS apps, web products, and experiments.</div>
+        <div>© <span id="year">2026</span> Thespesio. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const panel = document.getElementById('mobile-panel');
+    const header = document.getElementById('site-header');
+
+    function closeMenu(){
+      burger.setAttribute('aria-expanded', 'false');
+      panel.style.display = 'none';
+      panel.setAttribute('aria-hidden', 'true');
+    }
+
+    burger?.addEventListener('click', () => {
+      const expanded = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!expanded));
+      panel.style.display = expanded ? 'none' : 'block';
+      panel.setAttribute('aria-hidden', expanded ? 'true' : 'false');
+    });
+
+    panel?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+    function onScroll(){
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      header.classList.toggle('scrolled', y > 8);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Highlight nav based on section in view
+    const navLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const id = '#' + entry.target.id;
+          navLinks.forEach(a => a.removeAttribute('aria-current'));
+          const active = navLinks.find(a => a.getAttribute('href') === id);
+          if (active) active.setAttribute('aria-current', 'page');
+        });
+      }, {
+        root: null,
+        threshold: 0.35
+      });
+
+      sections.forEach(s => obs.observe(s));
+    }
+
+    // Year (kept for safety if you remove the server-side value)
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
